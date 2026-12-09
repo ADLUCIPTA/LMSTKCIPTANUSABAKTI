@@ -241,6 +241,131 @@ main{padding:clamp(18px,3vw,36px);min-width:0}
 .feature p{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.5}
 .feature-badge{align-self:flex-start;font-size:11px;font-weight:800;padding:5px 11px;border-radius:20px;background:var(--primary-soft);color:var(--primary)}
 
+/* Interactive Games Styles */
+.game-stage{
+ background:linear-gradient(145deg,#ffffff,#fefce8 60%,#ecfdf5);
+ border:3px solid #a7f3d0;
+ border-radius:26px;
+ padding:clamp(18px,3vw,30px);
+ box-shadow:0 16px 40px rgba(5,150,105,0.12);
+ position:relative;
+}
+.game-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-bottom:18px;
+ padding-bottom:14px;
+ border-bottom:2px dashed #d1fae5;
+}
+.game-score-pill{
+ background:linear-gradient(135deg,#f59e0b,#fbbf24);
+ color:#451a03;
+ font-family:'Fredoka',sans-serif;
+ font-size:17px;
+ font-weight:700;
+ padding:8px 18px;
+ border-radius:99px;
+ box-shadow:0 4px 12px rgba(245,158,11,0.28);
+}
+.game-arena-box{
+ background:#ffffff;
+ border:2px solid #e2e8f0;
+ border-radius:22px;
+ padding:24px;
+ text-align:center;
+ margin-bottom:18px;
+}
+.emoji-bounce{
+ display:inline-block;
+ font-size:clamp(38px,6vw,54px);
+ margin:6px;
+ animation:popIn .32s cubic-bezier(.18,.89,.32,1.28);
+ user-select:none;
+}
+@keyframes popIn{from{transform:scale(0.3);opacity:0}to{transform:scale(1);opacity:1}}
+.kid-choices{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+ gap:14px;
+ margin-top:16px;
+}
+.kid-btn{
+ border:3px solid #cbd5e1;
+ background:#ffffff;
+ border-radius:20px;
+ padding:16px 14px;
+ font-family:'Fredoka',sans-serif;
+ font-size:22px;
+ font-weight:700;
+ color:var(--ink);
+ box-shadow:0 6px 0 #cbd5e1;
+ transition:transform .12s,border-color .15s,background .15s;
+}
+.kid-btn:hover{border-color:var(--primary);background:var(--primary-soft);transform:translateY(-2px)}
+.kid-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #cbd5e1}
+.kid-btn.correct{background:#dcfce7;border-color:#16a34a;color:#15803d;box-shadow:0 6px 0 #16a34a}
+.kid-btn.wrong{background:#ffe4e6;border-color:#e11d48;color:#be123c;box-shadow:0 6px 0 #e11d48}
+
+/* Tracing Canvas */
+.trace-wrap{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:14px;
+}
+.trace-canvas{
+ background:#fffef8;
+ border:4px dashed #34d399;
+ border-radius:24px;
+ touch-action:none;
+ cursor:crosshair;
+ max-width:100%;
+ box-shadow:inset 0 4px 16px rgba(0,0,0,0.04);
+}
+.color-dot{
+ width:36px;
+ height:36px;
+ border-radius:50%;
+ border:3px solid #fff;
+ box-shadow:0 0 0 2px #cbd5e1;
+ transition:transform .15s;
+}
+.color-dot.active{transform:scale(1.22);box-shadow:0 0 0 3px var(--ink)}
+
+/* Memory Cards */
+.mem-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(62px,110px));
+ gap:12px;
+ justify-content:center;
+ margin:12px auto;
+}
+.mem-card{
+ aspect-ratio:1/1;
+ border-radius:18px;
+ border:3px solid #a7f3d0;
+ background:linear-gradient(135deg,var(--primary),var(--primary-light));
+ color:#fff;
+ font-size:clamp(28px,5vw,42px);
+ display:grid;
+ place-items:center;
+ font-family:'Fredoka',sans-serif;
+ box-shadow:0 6px 14px rgba(5,150,105,0.18);
+ transition:transform .2s,background .2s;
+}
+.mem-card.flipped,.mem-card.matched{
+ background:#ffffff;
+ color:var(--ink);
+ border-color:#f59e0b;
+}
+.mem-card.matched{
+ background:#dcfce7;
+ border-color:#16a34a;
+}
+
 /* Settings Tabs */
 .settings-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .tab-btn{
@@ -369,7 +494,7 @@ textarea{min-height:88px;resize:vertical}
 .schoolitem{padding:16px;border-radius:16px;background:#fafaf9;border:1px solid var(--line)}
 .schoolitem b{display:block;font-size:11px;color:var(--primary);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em}
 
-/* Quick reply chips & share bar */
+/* Quick reply chips */
 .quick-replies{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .chip{
  border:1px solid #fcd34d;
@@ -381,18 +506,6 @@ textarea{min-height:88px;resize:vertical}
  font-weight:700;
 }
 .chip:hover{background:#fef08a}
-.share-box{
- background:linear-gradient(135deg,#ecfdf5,#eff6ff);
- border:1px solid #a7f3d0;
- border-radius:16px;
- padding:14px 16px;
- margin-bottom:16px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- flex-wrap:wrap;
- gap:10px;
-}
 
 /* Chat */
 .chat-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;min-height:540px}
@@ -426,7 +539,7 @@ textarea{min-height:88px;resize:vertical}
 .video-responsive{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;background:#000;box-shadow:0 10px 26px rgba(0,0,0,0.18)}
 .video-responsive iframe,.video-responsive video{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 
-/* Login Page */
+/* Login Page & Help Box */
 .login{
  min-height:100vh;
  display:grid;
@@ -442,8 +555,27 @@ body.has-custom-bg .login{background:transparent}
 .loginform h2{font-size:28px;margin:0 0 4px;font-weight:700;color:var(--ink)}
 .loginform>p{margin:0 0 20px;color:var(--muted);font-size:14px}
 .err{min-height:20px;color:var(--rose);font-size:13px;font-weight:700}
-.loginform .btn{width:100%;padding:13px;font-size:15px;margin-top:6px}
-.demo{margin-top:18px;padding:14px;background:var(--primary-soft);border:1px dashed #6ee7b7;border-radius:14px;font-size:12.5px;color:#065f46;line-height:1.6}
+.loginform .btn.login-submit{width:100%;padding:13px;font-size:15px;margin-top:6px}
+.login-help{
+ margin-top:20px;
+ padding:16px;
+ background:linear-gradient(135deg,var(--primary-soft),#eff6ff);
+ border:1.5px solid #a7f3d0;
+ border-radius:16px;
+ font-size:13px;
+ color:#065f46;
+ line-height:1.55;
+}
+.login-help-phone{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:10px;
+ padding-top:10px;
+ border-top:1px dashed #6ee7b7;
+}
 
 /* Toast Notification */
 .toast-box{
@@ -491,6 +623,7 @@ body.has-custom-bg .login{background:transparent}
  .loginform{padding:24px}
  .stats{grid-template-columns:1fr}
  .schoolgrid{grid-template-columns:1fr}
+ .mem-grid{grid-template-columns:repeat(3,minmax(64px,95px))}
 }
 </style>
 </head>
@@ -503,13 +636,11 @@ body.has-custom-bg .login{background:transparent}
 (()=>{
 'use strict';
 
-const KEY = 'lms-tk-cipta-nusa-bakti-online-v2';
+const KEY = 'lms-tk-cipta-nusa-bakti-online-v3';
 const IDB_NAME = 'LMS_TK_CNB_CLOUD_CACHE';
 const IDB_STORE = 'kv_assets';
 const MAX_CUSTOM_MB = 10;
-const MAX_CUSTOM_BYTES = MAX_CUSTOM_MB * 1024 * 1024;
 const MAX_UPLOAD_MB = 50;
-const MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024;
 const hasGasBridge = !!(window.google && google.script && google.script.run);
 
 /* ================= MULTI-LANGUAGE DICTIONARY ================= */
@@ -521,6 +652,9 @@ const I18N = {
   username: 'Nama Pengguna (Username)',
   password: 'Kata Sandi (Password)',
   loginBtn: 'Masuk ke Ruang Belajar 🚀',
+  helpTitle: '🛟 Butuh Bantuan Login / Akun?',
+  helpDesc: 'Bagi Bapak/Ibu Orang Tua atau Guru yang belum memiliki akun atau lupa kata sandi, silakan hubungi Admin Sekolah:',
+  helpWaBtn: '💬 Hubungi Admin',
   logout: 'Keluar',
   copyLink: 'Salin Link',
   shareWa: 'Bagikan WA',
@@ -530,6 +664,7 @@ const I18N = {
   academicYear: 'Tahun Ajaran',
   menus: {
    'Beranda': 'Beranda',
+   'Game Edukasi': 'Game Edukasi',
    'Profil sekolah': 'Profil Sekolah',
    'Pengguna': 'Pengguna',
    'Pelajaran': 'Pelajaran',
@@ -546,9 +681,9 @@ const I18N = {
    'Absensi': 'Absensi',
    'Pengaturan': 'Pengaturan'
   },
-  heroTitle: 'Belajar Ceria, Bereksplorasi, dan Raih Bintang Prestasimu!',
+  heroTitle: 'Belajar Ceria, Bermain Edukatif, dan Raih Bintang Prestasimu!',
   settingsTitle: 'Pengaturan Web & Kustomisasi Online ⚙️',
-  settingsSub: 'Edit profil, unggah logo, kustomisasi background, bahasa, berkas kustom (maks. 10MB), dan Cloud Online.'
+  settingsSub: 'Edit profil, unggah logo, nomor bantuan admin, background, bahasa, berkas kustom (maks. 10MB), dan Cloud Online.'
  },
  en: {
   portalSub: 'Early Childhood Online LMS Portal',
@@ -557,6 +692,9 @@ const I18N = {
   username: 'Username',
   password: 'Password',
   loginBtn: 'Enter Learning Space 🚀',
+  helpTitle: '🛟 Need Login Assistance?',
+  helpDesc: 'Parents or Teachers who need an account or forgot their password can contact the School Admin:',
+  helpWaBtn: '💬 Contact Admin',
   logout: 'Sign Out',
   copyLink: 'Copy Link',
   shareWa: 'Share WA',
@@ -566,6 +704,7 @@ const I18N = {
   academicYear: 'Academic Year',
   menus: {
    'Beranda': 'Dashboard',
+   'Game Edukasi': 'Fun Games',
    'Profil sekolah': 'School Profile',
    'Pengguna': 'Users',
    'Pelajaran': 'Subjects',
@@ -582,9 +721,9 @@ const I18N = {
    'Absensi': 'Attendance',
    'Pengaturan': 'Settings'
   },
-  heroTitle: 'Learn Joyfully, Explore, and Reach Your Shining Stars!',
+  heroTitle: 'Learn Joyfully, Play Interactive Games, and Reach Your Stars!',
   settingsTitle: 'Web Settings & Online Customization ⚙️',
-  settingsSub: 'Edit profile, upload logo, customize background, language, custom files (up to 10MB all formats), and Cloud Sync.'
+  settingsSub: 'Edit profile, upload logo, admin help contact, background, language, custom files (10MB), and Cloud Sync.'
  }
 };
 
@@ -643,25 +782,28 @@ const seed = {
   tagline: 'Mencetak Generasi Cerdas, Kreatif, Berakhlak Mulia, dan Cinta Tanah Air',
   address: 'Jl. Pendidikan Nusantara No. 12, Indonesia',
   principal: 'Ibu Sari Wulandari, S.Pd.AUD',
+  adminPhone: '0812-0000-1111',
+  adminContactName: 'Admin TK Cipta Nusa Bakti',
   logoUrl: '',
   logoFileName: ''
  },
  customization: {
   lang: 'id',
   themeId: 'emerald',
-  bgMode: 'preset', // 'preset' | 'file'
+  bgMode: 'preset',
   bgPresetId: 'warm-cream',
   bgFileUrl: '',
   bgFileType: '',
   bgFileName: '',
   bgOverlayOpacity: 0.85,
-  customAssets: [] // Semua format s/d 10MB untuk kustomisasi web (panduan, audio jingle, banner, dll.)
+  customAssets: []
  },
  year: '2026/2027',
  gasUrl: '',
  publicAppUrl: 'https://adlucipta.github.io/TKCIPTANUSABAKTI/',
  onlineMode: true,
  lastSyncAt: '',
+ gameStars: {},
  users: [
   { id: 'u-admin', name: 'Kepala Sekolah (Admin)', username: 'admin', password: 'admin123', role: 'Admin', parentName: '-', phone: '081200001111', bio: 'Pengelola Portal LMS TK Cipta Nusa Bakti', avatarUrl: '' },
   { id: 'u-guru', name: 'Ibu Rahma, S.Pd', username: 'guru', password: 'guru123', role: 'Guru', parentName: '-', phone: '081200002222', bio: 'Wali Kelas Kelompok B Ceria', avatarUrl: '' },
@@ -736,17 +878,51 @@ const seed = {
    senderRole: 'Guru',
    message: 'Assalamualaikum Bunda Aisyah, hari ini ananda sangat antusias saat kegiatan mewarnai dan membantu teman merapikan krayon.',
    files: [],
-   fileName: '',
-   fileMimeType: '',
-   fileSizeMB: 0,
-   driveFileUrl: '',
-   driveFileId: '',
    createdAt: '2026-12-08 09:30'
   }
  ]
 };
 
-/* ================= INDEXEDDB STORAGE (MENDUKUNG FILE 10MB+) ================= */
+/* ================= SOUND & VOICE ENGINE UNTUK GAME ANAK TK ================= */
+let gameVoiceEnabled = true;
+let audioCtx = null;
+
+function playKidTone(type = 'win'){
+ try {
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if(!AudioContext) return;
+  if(!audioCtx) audioCtx = new AudioContext();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+  const now = audioCtx.currentTime;
+  const notes = type === 'win' ? [523.25, 659.25, 783.99, 1046.5] : (type === 'tap' ? [587.33] : [311.13, 261.63]);
+  notes.forEach((freq, idx) => {
+   const osc = audioCtx.createOscillator();
+   const gain = audioCtx.createGain();
+   osc.type = type === 'wrong' ? 'sawtooth' : 'sine';
+   osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+   gain.gain.setValueAtTime(0.14, now + idx * 0.09);
+   gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.22);
+   osc.connect(gain);
+   gain.connect(audioCtx.destination);
+   osc.start(now + idx * 0.09);
+   osc.stop(now + idx * 0.09 + 0.24);
+  });
+ } catch(e){}
+}
+
+function speakKid(text){
+ if(!gameVoiceEnabled || !('speechSynthesis' in window)) return;
+ try {
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'id-ID';
+  u.rate = 0.96;
+  u.pitch = 1.18;
+  window.speechSynthesis.speak(u);
+ } catch(e){}
+}
+
+/* ================= INDEXEDDB STORAGE (10MB+ ASSETS) ================= */
 function openIdb(){
  return new Promise((resolve, reject) => {
   if(!window.indexedDB){ resolve(null); return; }
@@ -770,7 +946,7 @@ async function idbSet(key, val){
    tx.oncomplete = () => res();
    tx.onerror = () => rej(tx.error);
   });
- } catch(e){ console.warn('IDB save warning:', e); }
+ } catch(e){}
 }
 
 async function idbGet(key){
@@ -789,13 +965,14 @@ async function idbGet(key){
 /* ================= STATE INITIALIZATION ================= */
 let db = structuredClone(seed);
 try {
- const raw = localStorage.getItem(KEY) || localStorage.getItem('lms-tk-cipta-nusa-bakti-gas-v1');
+ const raw = localStorage.getItem(KEY) || localStorage.getItem('lms-tk-cipta-nusa-bakti-online-v2') || localStorage.getItem('lms-tk-cipta-nusa-bakti-gas-v1');
  if(raw){
   const parsed = JSON.parse(raw);
   db = Object.assign(structuredClone(seed), parsed);
   db.school = Object.assign(structuredClone(seed.school), parsed.school || {});
   db.customization = Object.assign(structuredClone(seed.customization), parsed.customization || {});
   if(!Array.isArray(db.customization.customAssets)) db.customization.customAssets = [];
+  if(!db.gameStars || typeof db.gameStars !== 'object') db.gameStars = {};
  }
 } catch(e){
  db = structuredClone(seed);
@@ -804,13 +981,14 @@ try {
 let current = null;
 let section = 'Beranda';
 let settingsTab = 'profil';
+let activeGameId = null;
 let selectedChatStudentId = 'u-siswa';
-let pendingChatFiles = [];
 let isSyncing = false;
 const root = document.querySelector('#root');
 
 const icons = {
  'Beranda': '🏠',
+ 'Game Edukasi': '🎮',
  'Profil sekolah': '🏫',
  'Pelajaran': '📚',
  'Bahan ajar': '🎨',
@@ -850,19 +1028,42 @@ function toast(msg){
  setTimeout(() => el.remove(), 3400);
 }
 
-/* ================= APPLY CUSTOMIZATION (THEME, LOGO, BACKGROUND, LANG) ================= */
+function getAdminContactPhone(){
+ if(db.school.adminPhone && db.school.adminPhone.trim()) return db.school.adminPhone.trim();
+ const adm = db.users.find(u => u.role === 'Admin' && u.phone && u.phone !== '-');
+ return adm ? adm.phone : '0812-0000-1111';
+}
+
+function formatWaLink(rawPhone, customMsg){
+ let digits = String(rawPhone || '').replace(/[^0-9]/g, '');
+ if(digits.startsWith('0')) digits = '62' + digits.slice(1);
+ if(!digits) digits = '6281200001111';
+ const txt = encodeURIComponent(customMsg || `Assalamualaikum Admin ${db.school.name}, mohon bantuan informasi akun login portal LMS.`);
+ return `https://wa.me/${digits}?text=${txt}`;
+}
+
+function addStudentGameStars(pts = 1){
+ if(!current) return;
+ if(!db.gameStars) db.gameStars = {};
+ db.gameStars[current.id] = (db.gameStars[current.id] || 0) + pts;
+ save();
+}
+
+function getStudentGameStars(userId){
+ return (db.gameStars && db.gameStars[userId]) ? db.gameStars[userId] : 0;
+}
+
+/* ================= APPLY CUSTOMIZATION ================= */
 function applyVisualCustomization(){
  const c = db.customization || seed.customization;
  document.documentElement.lang = c.lang || 'id';
  document.title = `${db.school.name} — Portal LMS Online`;
 
- // 1. Warna Tema
  const preset = THEME_PRESETS.find(p => p.id === c.themeId) || THEME_PRESETS[0];
  document.documentElement.style.setProperty('--primary', preset.primary);
  document.documentElement.style.setProperty('--primary-light', preset.light);
  document.documentElement.style.setProperty('--primary-soft', preset.soft);
 
- // 2. Latar Belakang (Preset atau File Kustom s/d 10MB)
  const videoEl = document.querySelector('#bgVideoLayer');
  const alpha = typeof c.bgOverlayOpacity === 'number' ? c.bgOverlayOpacity : 0.85;
  document.documentElement.style.setProperty('--bg-overlay', `rgba(253,251,247,${alpha})`);
@@ -892,7 +1093,6 @@ function applyVisualCustomization(){
   }
  }
 
- // Favicon dinamis mengikuti logo
  if(db.school.logoUrl){
   let link = document.querySelector("link[rel~='icon']");
   if(!link){
@@ -922,9 +1122,7 @@ if(syncChannel){
 }
 
 function save(broadcast = true){
- // Simpan penuh ke IndexedDB (mendukung file besar 10MB+)
  idbSet('full_db', db);
- // Simpan versi ringan ke localStorage agar instan saat reload pertama
  try {
   localStorage.setItem(KEY, JSON.stringify(db));
  } catch(_){
@@ -942,7 +1140,7 @@ function save(broadcast = true){
  }
 }
 
-/* ================= CLOUD ONLINE SYNC (GOOGLE APPS SCRIPT / REST API) ================= */
+/* ================= CLOUD ONLINE SYNC ================= */
 function isCloudEndpointConfigured(){
  return !!(hasGasBridge || (db.gasUrl && db.gasUrl.trim().startsWith('https://')));
 }
@@ -952,6 +1150,7 @@ function applyRemoteData(d){
  if(d.school) db.school = Object.assign(db.school, d.school);
  if(d.customization) db.customization = Object.assign(db.customization, d.customization);
  if(d.year) db.year = d.year;
+ if(d.gameStars) db.gameStars = Object.assign(db.gameStars || {}, d.gameStars);
  if(d.users && d.users.length) db.users = d.users;
  if(d.lessons && d.lessons.length) db.lessons = d.lessons;
  if(d.materials && d.materials.length) db.materials = d.materials;
@@ -993,10 +1192,11 @@ async function syncPushConfigToCloud(){
     driveFileUrl: a.driveFileUrl, uploadedAt: a.uploadedAt
    }))
   }),
-  year: db.year
+  year: db.year,
+  gameStars: db.gameStars
  };
  if(hasGasBridge){
-  try { await runGas('saveAppConfigPayload', configPayload); db.lastSyncAt = new Date().toLocaleString('id-ID'); save(false); } catch(e){ console.warn(e); }
+  try { await runGas('saveAppConfigPayload', configPayload); db.lastSyncAt = new Date().toLocaleString('id-ID'); save(false); } catch(e){}
   return;
  }
  if(db.gasUrl && db.gasUrl.trim().startsWith('https://')){
@@ -1008,7 +1208,7 @@ async function syncPushConfigToCloud(){
    });
    db.lastSyncAt = new Date().toLocaleString('id-ID');
    save(false);
-  } catch(e){ console.warn('Cloud config push deferred:', e); }
+  } catch(e){}
  }
 }
 
@@ -1040,7 +1240,7 @@ async function syncPushSheet(sheetKey, rowObj){
    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
    body: JSON.stringify({ action: 'appendRow', sheet: sheetKey, row: rowObj })
   });
- } catch(e){ console.warn('Auto-push warning:', e); }
+ } catch(e){}
 }
 
 async function syncPullAllFromSheet(silent = false){
@@ -1073,7 +1273,7 @@ async function syncPullAllFromSheet(silent = false){
  }
 }
 
-/* ================= UPLOAD UNIVERSAL (SEMUA FORMAT, KUSTOMISASI 10MB / MATERI 50MB) ================= */
+/* ================= UPLOAD UNIVERSAL (SEMUA FORMAT 10MB / 50MB) ================= */
 function formatBytesMB(bytes){
  return (bytes / (1024 * 1024)).toFixed(2);
 }
@@ -1092,7 +1292,6 @@ async function uploadAnyFile(file, category = 'KUSTOMISASI_WEB', maxLimitMB = MA
   reader.readAsDataURL(file);
  });
 
- // Jika terhubung ke Google Apps Script / Cloud Online, unggah langsung ke Google Drive
  if(hasGasBridge){
   const up = await runGas('uploadFilePayload', {
    fileName: file.name,
@@ -1136,12 +1335,9 @@ async function uploadAnyFile(file, category = 'KUSTOMISASI_WEB', maxLimitMB = MA
      localData: base64Data
     };
    }
-  } catch(err){
-   console.warn('Menggunakan penyimpanan IndexedDB terenkripsi sembari menunggu endpoint Cloud:', err);
-  }
+  } catch(err){}
  }
 
- // Tetap tersimpan utuh hingga 10MB+ di IndexedDB browser agar langsung berfungsi
  return {
   driveFileId: '',
   driveFileUrl: base64Data,
@@ -1183,15 +1379,12 @@ function getShareAppUrl(){
  return 'https://adlucipta.github.io/TKCIPTANUSABAKTI/';
 }
 
-async function copyAppLink(statusEl){
+async function copyAppLink(){
  const url = getShareAppUrl();
  try{
   await navigator.clipboard.writeText(url);
-  if(statusEl) statusEl.textContent = '✅ Link disalin!';
-  else toast('✅ Link aplikasi berhasil disalin!');
- } catch(_){
-  if(statusEl) statusEl.textContent = url;
- }
+  toast('✅ Link aplikasi berhasil disalin!');
+ } catch(_){}
 }
 
 function shareAppWhatsApp(){
@@ -1256,11 +1449,14 @@ function dialog(title, bodyHtml, onSubmit, width = '560px'){
  }
 }
 
-/* ================= LOGIN SCREEN ================= */
+/* ================= LOGIN SCREEN (TANPA AKUN DEMO - DIGANTI BANTUAN ADMIN) ================= */
 function login(){
  applyVisualCustomization();
  const lang = db.customization?.lang || 'id';
  const cloudConnected = isCloudEndpointConfigured();
+ const adminPhone = getAdminContactPhone();
+ const adminLabel = db.school.adminContactName || 'Admin Sekolah';
+ const waHref = formatWaLink(adminPhone);
 
  root.innerHTML = `
   <div class="login">
@@ -1278,32 +1474,40 @@ function login(){
      </div>
     </div>
     <h1>Tumbuh Cerdas,<br>Kreatif & <span style="color:var(--accent)">Berakhlak Mulia!</span></h1>
-    <p>${esc(db.school.tagline)}. Ruang belajar digital ramah anak berbasis <b>Mode Online Cloud</b> untuk berkarya, rapor perkembangan, dan komunikasi guru–orang tua. 🌱</p>
+    <p>${esc(db.school.tagline)}. Ruang belajar digital ramah anak berbasis <b>Mode Online Cloud</b> lengkap dengan Game Edukasi Interaktif, Rapor PAUD, dan Komunikasi Guru–Orang Tua. 🌱</p>
     <div class="row" style="margin-top:16px">
      <span class="sync-pill ${cloudConnected ? 'online' : 'cloud-ready'}">
       ${cloudConnected ? t('onlineActive') : t('cloudReady')}
      </span>
+     <span class="sync-pill online">🎮 6 Game Edukasi Anak TK</span>
     </div>
    </section>
+
    <section class="loginbox">
     <form class="loginform" id="loginForm">
      <h2>${esc(t('welcomeLogin'))}</h2>
      <p>${esc(t('loginSub'))} <b>${esc(db.school.name)}</b>.</p>
      <div class="field">
       <label>${esc(t('username'))}</label>
-      <input name="username" required placeholder="guru / siswa / admin">
+      <input name="username" required autocomplete="username" placeholder="Masukkan username Anda">
      </div>
      <div class="field">
       <label>${esc(t('password'))}</label>
-      <input name="password" type="password" required placeholder="••••••••">
+      <input name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi">
      </div>
      <div class="err" id="loginErr"></div>
-     <button class="btn primary">${esc(t('loginBtn'))}</button>
-     <div class="demo">
-      <b>🔑 Akun Akses Cepat:</b><br>
-      • <b>Admin (Full Kustomisasi):</b> <code>admin</code> / <code>admin123</code><br>
-      • <b>Guru:</b> <code>guru</code> / <code>guru123</code><br>
-      • <b>Siswa / Ortu:</b> <code>siswa</code> / <code>siswa123</code>
+     <button class="btn primary login-submit">${esc(t('loginBtn'))}</button>
+
+     <div class="login-help">
+      <div style="font-weight:800;font-size:14px;margin-bottom:4px">${esc(t('helpTitle'))}</div>
+      <div style="color:#334155;font-size:12.5px">${esc(t('helpDesc'))}</div>
+      <div class="login-help-phone">
+       <div>
+        <small style="display:block;color:var(--muted);font-weight:700;font-size:11px">${esc(adminLabel)}</small>
+        <strong style="font-size:15px;color:#065f46">📞 ${esc(adminPhone)}</strong>
+       </div>
+       <a class="btn small wa" href="${esc(waHref)}" target="_blank" rel="noopener noreferrer">${esc(t('helpWaBtn'))}</a>
+      </div>
      </div>
     </form>
    </section>
@@ -1319,14 +1523,14 @@ function login(){
  document.querySelector('#loginForm').onsubmit = e => {
   e.preventDefault();
   const f = new FormData(e.currentTarget);
-  const u = db.users.find(x => String(x.username).trim() === String(f.get('username')).trim() && String(x.password) === String(f.get('password')));
+  const u = db.users.find(x => String(x.username).trim().toLowerCase() === String(f.get('username')).trim().toLowerCase() && String(x.password) === String(f.get('password')));
   if(!u){
-   document.querySelector('#loginErr').textContent = 'Nama pengguna atau kata sandi belum sesuai.';
+   document.querySelector('#loginErr').textContent = 'Username atau kata sandi belum sesuai. Hubungi Admin jika butuh bantuan.';
    return;
   }
   current = u;
   if(current.role === 'Siswa') selectedChatStudentId = current.id;
-  pendingChatFiles = [];
+  activeGameId = null;
   section = 'Beranda';
   shell();
  };
@@ -1335,12 +1539,11 @@ function login(){
 /* ================= APP SHELL ================= */
 function shell(){
  applyVisualCustomization();
- // Semua peran kini memiliki akses ke Pengaturan (Siswa & Guru untuk Edit Profil & Bahasa; Admin untuk seluruh kustomisasi web)
  let menus = [];
  if(current.role === 'Admin'){
-  menus = ['Beranda','Profil sekolah','Pengguna','Pelajaran','Bahan ajar','Tugas','Penilaian','Rapor PAUD','Sertifikat','Portofolio','Interaksi Ortu','Kalender','Absensi','Pengaturan'];
+  menus = ['Beranda','Game Edukasi','Profil sekolah','Pengguna','Pelajaran','Bahan ajar','Tugas','Penilaian','Rapor PAUD','Sertifikat','Portofolio','Interaksi Ortu','Kalender','Absensi','Pengaturan'];
  } else {
-  menus = ['Beranda','Profil sekolah','Pelajaran','Bahan ajar','Tugas','Penilaian','Rapor PAUD','Sertifikat','Portofolio','Interaksi Ortu','Kalender','Absensi','Pengaturan'];
+  menus = ['Beranda','Game Edukasi','Profil sekolah','Pelajaran','Bahan ajar','Tugas','Penilaian','Rapor PAUD','Sertifikat','Portofolio','Interaksi Ortu','Kalender','Absensi','Pengaturan'];
  }
 
  const cloudConnected = isCloudEndpointConfigured();
@@ -1357,6 +1560,7 @@ function shell(){
      </div>
     </div>
     <div class="topright">
+     <button class="btn small sun" id="topGameBtn" type="button">🎮 ${esc(tMenu('Game Edukasi'))}</button>
      <button class="btn small" id="topLangBtn" type="button" title="Ganti Bahasa / Switch Language">🌐 ${lang.toUpperCase()}</button>
      <button class="btn small" id="topCopyLinkBtn" type="button">🔗 ${esc(t('copyLink'))}</button>
      <button class="btn small wa" id="topWaShareBtn" type="button">💬 ${esc(t('shareWa'))}</button>
@@ -1365,7 +1569,7 @@ function shell(){
      </span>
      <div class="who" style="text-align:right;cursor:pointer" id="topWhoBtn" title="Edit Profil Saya">
       <b>${esc(current.name)}</b>
-      <small style="display:block;color:var(--muted);font-weight:700">${esc(current.role)} · TA ${esc(db.year)}</small>
+      <small style="display:block;color:var(--muted);font-weight:700">${esc(current.role)} · ⭐ ${getStudentGameStars(current.id)} Bintang</small>
      </div>
      ${renderAvatar(current)}
      <button class="btn small danger" id="btnLogout">${esc(t('logout'))}</button>
@@ -1396,6 +1600,11 @@ function shell(){
   </div>
  `;
 
+ document.querySelector('#topGameBtn').onclick = () => {
+  section = 'Game Edukasi';
+  activeGameId = null;
+  shell();
+ };
  document.querySelector('#topLangBtn').onclick = () => {
   db.customization.lang = db.customization.lang === 'id' ? 'en' : 'id';
   save();
@@ -1419,16 +1628,17 @@ function shell(){
   settingsTab = 'profil';
   shell();
  };
-
  document.querySelector('#btnLogout').onclick = () => {
+  if('speechSynthesis' in window) window.speechSynthesis.cancel();
   current = null;
-  pendingChatFiles = [];
   login();
  };
 
  document.querySelectorAll('[data-nav]').forEach(b => {
   b.onclick = () => {
+   if('speechSynthesis' in window) window.speechSynthesis.cancel();
    section = b.dataset.nav;
+   if(section === 'Game Edukasi') activeGameId = null;
    shell();
   };
  });
@@ -1460,6 +1670,644 @@ function table(headers, rowsHtml){
    </table>
   </div>
  `;
+}
+
+/* =========================================================================
+   MODUL 6 GAME EDUKASI INTERAKTIF ANAK TK (DENGAN AUDIO & LAYAR SENTUH)
+   ========================================================================= */
+const GAMES_CATALOG = [
+ {
+  id: 'berhitung',
+  emoji: '🔢',
+  title: 'Berhitung Buah & Hewan Ceria',
+  category: 'Numerasi & Kognitif',
+  color: '#3b82f6',
+  desc: 'Hitung jumlah buah segar dan hewan lucu di layar, lalu pilih angka yang tepat!'
+ },
+ {
+  id: 'menulis',
+  emoji: '✍️',
+  title: 'Menebalkan Huruf & Angka',
+  category: 'Literasi & Motorik Halus',
+  color: '#10b981',
+  desc: 'Tebalkan garis huruf A–Z dan angka 1–9 dengan jari atau mouse memakai krayon warna-warni!'
+ },
+ {
+  id: 'pancaindra',
+  emoji: '👀',
+  title: 'Petualangan 5 Panca Indra',
+  category: 'Sains & Mengenal Diri',
+  color: '#f59e0b',
+  desc: 'Pasangkan mata, telinga, hidung, lidah, dan tangan dengan kegunaannya yang benar!'
+ },
+ {
+  id: 'kataajaib',
+  emoji: '💝',
+  title: 'Petualangan 4 Kata Ajaib',
+  category: 'Budi Pekerti & Karakter',
+  color: '#ec4899',
+  desc: 'Belajar mengucapkan Tolong, Terima Kasih, Maaf, dan Permisi pada situasi sehari-hari.'
+ },
+ {
+  id: 'beresberes',
+  emoji: '🧹',
+  title: 'Beres-Beres & Pilah Sampah',
+  category: 'Kemandirian & Lingkungan',
+  color: '#059669',
+  desc: 'Masukkan mainan ke kotak mainan, serta pilah sampah organik dan plastik ke tempatnya!'
+ },
+ {
+  id: 'memori',
+  emoji: '🐼',
+  title: 'Kartu Memori Pasangan Hewan',
+  category: 'Konsentrasi & Daya Ingat',
+  color: '#8b5cf6',
+  desc: 'Buka kartu dan temukan pasangan hewan lucu yang kembar sampai semuanya terbuka!'
+ }
+];
+
+function renderGamesSection(m){
+ const myStars = getStudentGameStars(current.id);
+ const voiceBtnHtml = `
+  <button class="btn small ${gameVoiceEnabled ? 'primary' : ''}" id="btnToggleVoice">
+   ${gameVoiceEnabled ? '🔊 Suara Pemandu: ON' : '🔇 Suara Pemandu: OFF'}
+  </button>
+ `;
+
+ if(!activeGameId){
+  // Tampilkan daftar perolehan bintang anak-anak untuk Guru/Admin juga
+  const leaderboardRows = db.users.filter(u => u.role === 'Siswa').map(st => {
+   const stStars = getStudentGameStars(st.id);
+   return `<tr><td><b>🧒 ${esc(st.name)}</b></td><td><span class="badge bsb">⭐ ${stStars} Bintang Game</span></td></tr>`;
+  });
+
+  m.innerHTML = pagehead(
+   'Taman Game Edukasi Interaktif Anak TK 🎮',
+   'Bermain sambil belajar berhitung, menulis huruf, panca indra, kata ajaib, dan kemandirian!',
+   `<span class="game-score-pill">⭐ ${myStars} Bintangku</span> ${voiceBtnHtml}`
+  ) + `
+   <div class="features" style="grid-template-columns:repeat(auto-fill,minmax(290px,1fr))">
+    ${GAMES_CATALOG.map(g => `
+     <article class="feature" style="border-top:6px solid ${g.color}">
+      <div>
+       <div class="row" style="justify-content:space-between">
+        <span class="ico" style="font-size:42px;margin-bottom:4px">${g.emoji}</span>
+        <span class="badge" style="background:#fef3c7;color:#b45309">${esc(g.category)}</span>
+       </div>
+       <h3 style="font-size:20px;margin:6px 0">${esc(g.title)}</h3>
+       <p>${esc(g.desc)}</p>
+      </div>
+      <button class="btn primary" style="width:100%;padding:12px;font-size:15px" data-playgame="${g.id}">▶️ Mulai Bermain!</button>
+     </article>
+    `).join('')}
+   </div>
+
+   <section class="card" style="margin-top:24px">
+    <h2>🏆 Papan Bintang Game Anak Ceria</h2>
+    ${table(['Nama Anak', 'Total Bintang Game Edukasi'], leaderboardRows)}
+   </section>
+  `;
+
+  document.querySelector('#btnToggleVoice').onclick = () => {
+   gameVoiceEnabled = !gameVoiceEnabled;
+   if(!gameVoiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+   renderGamesSection(m);
+  };
+  m.querySelectorAll('[data-playgame]').forEach(b => {
+   b.onclick = () => {
+    activeGameId = b.dataset.playgame;
+    playKidTone('tap');
+    renderGamesSection(m);
+   };
+  });
+  return;
+ }
+
+ const gameInfo = GAMES_CATALOG.find(g => g.id === activeGameId) || GAMES_CATALOG[0];
+ m.innerHTML = `
+  <div class="game-stage">
+   <div class="game-top">
+    <div class="row">
+     <button class="btn small" id="btnBackToArcade">⬅️ Pilih Game Lain</button>
+     <h2 style="margin:0;font-size:22px">${gameInfo.emoji} ${esc(gameInfo.title)}</h2>
+    </div>
+    <div class="row">
+     ${voiceBtnHtml}
+     <span class="game-score-pill" id="liveStarBadge">⭐ ${myStars} Bintang</span>
+    </div>
+   </div>
+   <div id="gameMountArea"></div>
+  </div>
+ `;
+
+ document.querySelector('#btnBackToArcade').onclick = () => {
+  if('speechSynthesis' in window) window.speechSynthesis.cancel();
+  activeGameId = null;
+  renderGamesSection(m);
+ };
+ document.querySelector('#btnToggleVoice').onclick = () => {
+  gameVoiceEnabled = !gameVoiceEnabled;
+  if(!gameVoiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+  renderGamesSection(m);
+ };
+
+ const mount = document.querySelector('#gameMountArea');
+ const refreshStarHeader = () => {
+  const b = document.querySelector('#liveStarBadge');
+  if(b) b.textContent = `⭐ ${getStudentGameStars(current.id)} Bintang`;
+  const whoSmall = document.querySelector('#topWhoBtn small');
+  if(whoSmall) whoSmall.textContent = `${current.role} · ⭐ ${getStudentGameStars(current.id)} Bintang`;
+  syncPushConfigToCloud();
+ };
+
+ if(activeGameId === 'berhitung') startCountingGame(mount, refreshStarHeader);
+ else if(activeGameId === 'menulis') startTracingGame(mount, refreshStarHeader);
+ else if(activeGameId === 'pancaindra') startSensesGame(mount, refreshStarHeader);
+ else if(activeGameId === 'kataajaib') startMagicWordsGame(mount, refreshStarHeader);
+ else if(activeGameId === 'beresberes') startSortingGame(mount, refreshStarHeader);
+ else if(activeGameId === 'memori') startMemoryGame(mount, refreshStarHeader);
+}
+
+/* --- GAME 1: BERHITUNG BUAH & HEWAN CERIA (1-10) --- */
+function startCountingGame(mount, onStar){
+ const items = [
+  { ico: '🍎', name: 'Apel Merah' },
+  { ico: '🍌', name: 'Pisang Kuning' },
+  { ico: '🍓', name: 'Stroberi Manis' },
+  { ico: '🐥', name: 'Anak Ayam' },
+  { ico: '🐰', name: 'Kelinci Lucu' },
+  { ico: '🦋', name: 'Kupu-Kupu' },
+  { ico: '🍊', name: 'Jeruk Segar' },
+  { ico: '🐢', name: 'Kura-Kura' }
+ ];
+
+ function nextRound(){
+  const pick = items[Math.floor(Math.random() * items.length)];
+  const answer = Math.floor(Math.random() * 9) + 2; // 2 s/d 10
+  const opts = new Set([answer]);
+  while(opts.size < 4){
+   opts.add(Math.floor(Math.random() * 10) + 1);
+  }
+  const choices = Array.from(opts).sort((a,b) => a - b);
+
+  mount.innerHTML = `
+   <div class="game-arena-box">
+    <div style="font-weight:800;color:var(--primary);font-size:17px;margin-bottom:8px">
+     Ayo hitung, ada berapa <b>${pick.name}</b> di bawah ini?
+    </div>
+    <div style="padding:14px 0;min-height:110px">
+     ${Array.from({length: answer}).map(() => `<span class="emoji-bounce">${pick.ico}</span>`).join('')}
+    </div>
+    <div id="countFeedback" style="min-height:28px;font-weight:800;font-size:18px;color:#059669"></div>
+    <div class="kid-choices">
+     ${choices.map(num => `<button class="kid-btn" data-ans="${num}">${num}</button>`).join('')}
+    </div>
+   </div>
+  `;
+
+  speakKid(`Ayo hitung, ada berapa ${pick.name}?`);
+
+  mount.querySelectorAll('[data-ans]').forEach(btn => {
+   btn.onclick = () => {
+    const val = parseInt(btn.dataset.ans, 10);
+    const fb = mount.querySelector('#countFeedback');
+    if(val === answer){
+     btn.classList.add('correct');
+     playKidTone('win');
+     fb.style.color = '#15803d';
+     fb.textContent = `🎉 Hebat Sekali! Ada ${answer} ${pick.name}! (+1 Bintang ⭐)`;
+     speakKid(`Hebat sekali! Jawabannya ${answer}`);
+     addStudentGameStars(1);
+     onStar();
+     mount.querySelectorAll('[data-ans]').forEach(x => x.disabled = true);
+     setTimeout(nextRound, 1700);
+    } else {
+     btn.classList.add('wrong');
+     playKidTone('wrong');
+     fb.style.color = '#be123c';
+     fb.textContent = `😊 Coba hitung pelan-pelan lagi ya!`;
+     speakKid('Coba hitung sekali lagi ya');
+    }
+   };
+  });
+ }
+ nextRound();
+}
+
+/* --- GAME 2: MENEBALKAN HURUF & ANGKA (TRACING LAYAR SENTUH) --- */
+function startTracingGame(mount, onStar){
+ const chars = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','R','S','T','U','1','2','3','4','5','6','7','8','9'];
+ const colors = ['#059669','#2563eb','#e11d48','#f97316','#7c3aed','#eab308'];
+ let idx = 0;
+ let brushColor = colors[0];
+ let strokeDist = 0;
+
+ function renderCanvasView(){
+  const ch = chars[idx];
+  strokeDist = 0;
+  mount.innerHTML = `
+   <div class="game-arena-box trace-wrap">
+    <div style="font-weight:800;font-size:17px;color:var(--primary)">
+     Tebalkan ${isNaN(ch) ? 'Huruf' : 'Angka'} <b>"${ch}"</b> menggunakan jari atau mouse!
+    </div>
+    <div class="row" style="justify-content:center">
+     ${colors.map(c => `<button type="button" class="color-dot ${c === brushColor ? 'active' : ''}" data-col="${c}" style="background:${c}"></button>`).join('')}
+    </div>
+    <canvas id="kidTraceCanvas" class="trace-canvas" width="320" height="300"></canvas>
+    <div id="traceMsg" style="min-height:24px;font-weight:800;color:#059669"></div>
+    <div class="row" style="justify-content:center">
+     <button class="btn" id="btnPrevChar">⬅️ Sebelumnya</button>
+     <button class="btn danger" id="btnClearTrace">🧽 Hapus</button>
+     <button class="btn sun" id="btnFinishTrace">🌟 Selesai Tebalkan!</button>
+     <button class="btn" id="btnNextChar">Berikutnya ➡️</button>
+    </div>
+   </div>
+  `;
+
+  const canvas = mount.querySelector('#kidTraceCanvas');
+  const ctx = canvas.getContext('2d');
+
+  function drawGuide(){
+   ctx.clearRect(0, 0, canvas.width, canvas.height);
+   // Garis bantu buku tulis
+   ctx.save();
+   ctx.strokeStyle = '#e2e8f0';
+   ctx.lineWidth = 2;
+   ctx.setLineDash([6, 6]);
+   ctx.beginPath();
+   ctx.moveTo(20, 150); ctx.lineTo(300, 150);
+   ctx.moveTo(20, 240); ctx.lineTo(300, 240);
+   ctx.stroke();
+
+   // Huruf / Angka bayangan titik-titik
+   ctx.font = "700 205px 'Fredoka', sans-serif";
+   ctx.textAlign = 'center';
+   ctx.textBaseline = 'middle';
+   ctx.fillStyle = '#f1f5f9';
+   ctx.fillText(ch, canvas.width / 2, canvas.height / 2 + 8);
+   ctx.lineWidth = 5;
+   ctx.strokeStyle = '#94a3b8';
+   ctx.setLineDash([10, 10]);
+   ctx.strokeText(ch, canvas.width / 2, canvas.height / 2 + 8);
+   ctx.restore();
+  }
+  drawGuide();
+  speakKid(`Ayo tebalkan ${isNaN(ch) ? 'huruf' : 'angka'} ${ch}`);
+
+  let drawing = false;
+  let lastX = 0, lastY = 0;
+
+  function getPos(e){
+   const rect = canvas.getBoundingClientRect();
+   const scaleX = canvas.width / rect.width;
+   const scaleY = canvas.height / rect.height;
+   return {
+    x: (e.clientX - rect.left) * scaleX,
+    y: (e.clientY - rect.top) * scaleY
+   };
+  }
+
+  canvas.addEventListener('pointerdown', e => {
+   drawing = true;
+   canvas.setPointerCapture(e.pointerId);
+   const p = getPos(e);
+   lastX = p.x; lastY = p.y;
+  });
+
+  canvas.addEventListener('pointermove', e => {
+   if(!drawing) return;
+   const p = getPos(e);
+   ctx.save();
+   ctx.strokeStyle = brushColor;
+   ctx.lineWidth = 22;
+   ctx.lineCap = 'round';
+   ctx.lineJoin = 'round';
+   ctx.beginPath();
+   ctx.moveTo(lastX, lastY);
+   ctx.lineTo(p.x, p.y);
+   ctx.stroke();
+   ctx.restore();
+   strokeDist += Math.hypot(p.x - lastX, p.y - lastY);
+   lastX = p.x; lastY = p.y;
+  });
+
+  canvas.addEventListener('pointerup', () => { drawing = false; });
+  canvas.addEventListener('pointercancel', () => { drawing = false; });
+
+  mount.querySelectorAll('[data-col]').forEach(b => {
+   b.onclick = () => {
+    brushColor = b.dataset.col;
+    mount.querySelectorAll('[data-col]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    playKidTone('tap');
+   };
+  });
+
+  mount.querySelector('#btnClearTrace').onclick = () => {
+   strokeDist = 0;
+   drawGuide();
+   playKidTone('tap');
+  };
+  mount.querySelector('#btnPrevChar').onclick = () => {
+   idx = (idx - 1 + chars.length) % chars.length;
+   renderCanvasView();
+  };
+  mount.querySelector('#btnNextChar').onclick = () => {
+   idx = (idx + 1) % chars.length;
+   renderCanvasView();
+  };
+  mount.querySelector('#btnFinishTrace').onclick = () => {
+   const msg = mount.querySelector('#traceMsg');
+   if(strokeDist < 90){
+    playKidTone('wrong');
+    msg.style.color = '#be123c';
+    msg.textContent = '✏️ Ayo goreskan krayonmu mengikuti garis huruf dulu ya!';
+    speakKid('Ayo tebalkan garisnya dulu ya');
+    return;
+   }
+   playKidTone('win');
+   msg.style.color = '#15803d';
+   msg.textContent = `🌟 Pintar Sekali! Tulisan "${ch}" sangat bagus! (+2 Bintang ⭐)`;
+   speakKid(`Pintar sekali! Kamu berhasil menulis ${ch}`);
+   addStudentGameStars(2);
+   onStar();
+   setTimeout(() => {
+    idx = (idx + 1) % chars.length;
+    renderCanvasView();
+   }, 1600);
+  };
+ }
+ renderCanvasView();
+}
+
+/* --- GAME 3: PETUALANGAN 5 PANCA INDRA --- */
+function startSensesGame(mount, onStar){
+ const questions = [
+  { q: 'Untuk melihat indahnya pelangi 🌈, kita menggunakan...', scene: '🌈🎨📖', ans: 'Mata', opts: [{t:'Mata',i:'👀'},{t:'Telinga',i:'👂'},{t:'Lidah',i:'👅'},{t:'Hidung',i:'👃'}] },
+  { q: 'Untuk mendengarkan kicau burung dan musik 🎵, kita menggunakan...', scene: '🎵🐦🔔', ans: 'Telinga', opts: [{t:'Telinga',i:'👂'},{t:'Mata',i:'👀'},{t:'Kulit',i:'✋'},{t:'Lidah',i:'👅'}] },
+  { q: 'Untuk mencium harumnya bunga mawar 🌹, kita menggunakan...', scene: '🌹🌸🍊', ans: 'Hidung', opts: [{t:'Hidung',i:'👃'},{t:'Telinga',i:'👂'},{t:'Mata',i:'👀'},{t:'Kulit',i:'✋'}] },
+  { q: 'Untuk merasakan manisnya es krim dan madu 🍦, kita menggunakan...', scene: '🍦🍯🍉', ans: 'Lidah', opts: [{t:'Lidah',i:'👅'},{t:'Hidung',i:'👃'},{t:'Telinga',i:'👂'},{t:'Mata',i:'👀'}] },
+  { q: 'Untuk meraba halusnya bulu boneka beruang 🧸, kita menggunakan...', scene: '🧸🐱☁️', ans: 'Kulit', opts: [{t:'Kulit',i:'✋'},{t:'Lidah',i:'👅'},{t:'Hidung',i:'👃'},{t:'Telinga',i:'👂'}] }
+ ];
+ let qIdx = 0;
+
+ function showQ(){
+  const item = questions[qIdx];
+  const shuffled = [...item.opts].sort(() => Math.random() - 0.5);
+  mount.innerHTML = `
+   <div class="game-arena-box">
+    <span class="badge bsh">Soal ${qIdx + 1} dari ${questions.length}</span>
+    <div style="font-size:52px;margin:12px 0">${item.scene}</div>
+    <h3 style="font-size:21px;margin:8px auto 16px;max-width:540px">${esc(item.q)}</h3>
+    <div id="senseFb" style="min-height:26px;font-weight:800;font-size:17px"></div>
+    <div class="kid-choices">
+     ${shuffled.map(o => `<button class="kid-btn" data-sense="${o.t}"><div style="font-size:36px">${o.i}</div><div>${o.t}</div></button>`).join('')}
+    </div>
+   </div>
+  `;
+  speakKid(item.q);
+
+  mount.querySelectorAll('[data-sense]').forEach(b => {
+   b.onclick = () => {
+    const fb = mount.querySelector('#senseFb');
+    if(b.dataset.sense === item.ans){
+     b.classList.add('correct');
+     playKidTone('win');
+     fb.style.color = '#15803d';
+     fb.textContent = `🌟 Benar! Kita menggunakan ${item.ans}! (+1 Bintang ⭐)`;
+     speakKid(`Benar sekali! ${item.ans}`);
+     addStudentGameStars(1);
+     onStar();
+     mount.querySelectorAll('[data-sense]').forEach(x => x.disabled = true);
+     setTimeout(() => {
+      qIdx = (qIdx + 1) % questions.length;
+      showQ();
+     }, 1700);
+    } else {
+     b.classList.add('wrong');
+     playKidTone('wrong');
+     fb.style.color = '#be123c';
+     fb.textContent = '😊 Belum tepat, ayo pilih panca indra yang benar!';
+     speakKid('Coba pilih lagi ya');
+    }
+   };
+  });
+ }
+ showQ();
+}
+
+/* --- GAME 4: PETUALANGAN 4 KATA AJAIB (BUDI PEKERTI) --- */
+function startMagicWordsGame(mount, onStar){
+ const scenarios = [
+  { emo: '🎁😊', story: 'Ibu Guru memberikan pensil warna baru kepadamu. Kata ajaib apa yang kamu ucapkan?', ans: 'Terima Kasih' },
+  { emo: '🥛😥', story: 'Kamu tidak sengaja menyenggol gelas temanmu hingga tumpah. Apa yang harus kamu ucapkan?', ans: 'Maaf' },
+  { emo: '📚🙋', story: 'Kamu ingin meminta bantuan Ayah mengambilkan buku di rak yang tinggi. Kamu berkata...', ans: 'Tolong' },
+  { emo: '🚪🚶', story: 'Kamu hendak lewat di depan Kakek dan Nenek yang sedang duduk. Kamu membungkuk sambil berkata...', ans: 'Permisi' },
+  { emo: '🍪💛', story: 'Sahabatmu berbagi kue biskuit lezat denganmu saat istirahat. Kamu tersenyum dan berkata...', ans: 'Terima Kasih' },
+  { emo: '👟🤝', story: 'Kamu kesulitan mengikat tali sepatu dan meminta bantuan Ibu. Kata ajaib yang sopan adalah...', ans: 'Tolong' }
+ ];
+ const magicOptions = [
+  { word: 'Tolong', ico: '🙏' },
+  { word: 'Terima Kasih', ico: '💝' },
+  { word: 'Maaf', ico: '🤝' },
+  { word: 'Permisi', ico: '🙇' }
+ ];
+ let sIdx = 0;
+
+ function renderScenario(){
+  const sc = scenarios[sIdx];
+  mount.innerHTML = `
+   <div class="game-arena-box">
+    <span class="badge bsb">Cerita Budi Pekerti ${sIdx + 1} / ${scenarios.length}</span>
+    <div style="font-size:54px;margin:12px 0">${sc.emo}</div>
+    <h3 style="font-size:20px;max-width:580px;margin:8px auto 16px;line-height:1.45">${esc(sc.story)}</h3>
+    <div id="magicFb" style="min-height:26px;font-weight:800;font-size:17px"></div>
+    <div class="kid-choices">
+     ${magicOptions.map(m => `<button class="kid-btn" data-magic="${m.word}"><div style="font-size:32px">${m.ico}</div><div>${m.word}</div></button>`).join('')}
+    </div>
+   </div>
+  `;
+  speakKid(sc.story);
+
+  mount.querySelectorAll('[data-magic]').forEach(b => {
+   b.onclick = () => {
+    const fb = mount.querySelector('#magicFb');
+    if(b.dataset.magic === sc.ans){
+     b.classList.add('correct');
+     playKidTone('win');
+     fb.style.color = '#15803d';
+     fb.textContent = `💖 Anak Sopan & Hebat! Ucapkan "${sc.ans}"! (+1 Bintang ⭐)`;
+     speakKid(`Anak sopan dan hebat! ${sc.ans}`);
+     addStudentGameStars(1);
+     onStar();
+     mount.querySelectorAll('[data-magic]').forEach(x => x.disabled = true);
+     setTimeout(() => {
+      sIdx = (sIdx + 1) % scenarios.length;
+      renderScenario();
+     }, 1800);
+    } else {
+     b.classList.add('wrong');
+     playKidTone('wrong');
+     fb.style.color = '#be123c';
+     fb.textContent = '🌱 Ayo pikirkan kata ajaib yang paling sopan ya!';
+     speakKid('Coba pilih kata ajaib yang tepat ya');
+    }
+   };
+  });
+ }
+ renderScenario();
+}
+
+/* --- GAME 5: BERES-BERES MAINAN & PILAH SAMPAH --- */
+function startSortingGame(mount, onStar){
+ const items = [
+  { ico: '🧸', name: 'Boneka Beruang', bin: 'Mainan' },
+  { ico: '🍌', name: 'Kulit Pisang', bin: 'Organik' },
+  { ico: '🚗', name: 'Mobil-Mobilan', bin: 'Mainan' },
+  { ico: '🧴', name: 'Botol Plastik Kosong', bin: 'Daur Ulang' },
+  { ico: '🍂', name: 'Daun Kering', bin: 'Organik' },
+  { ico: '🧱', name: 'Balok Susun Lego', bin: 'Mainan' },
+  { ico: '📦', name: 'Kardus Bekas Susu', bin: 'Daur Ulang' },
+  { ico: '🍎', name: 'Sisa Buah Apel', bin: 'Organik' }
+ ];
+ let idx = 0;
+
+ function renderItem(){
+  const cur = items[idx];
+  mount.innerHTML = `
+   <div class="game-arena-box">
+    <div style="font-weight:800;color:var(--primary);font-size:17px">Ayo taruh benda ini ke tempat yang benar! (${idx + 1}/${items.length})</div>
+    <div style="margin:18px 0">
+     <div class="emoji-bounce" style="font-size:74px">${cur.ico}</div>
+     <div style="font-family:'Fredoka',sans-serif;font-size:24px;font-weight:700">${cur.name}</div>
+    </div>
+    <div id="sortFb" style="min-height:26px;font-weight:800;font-size:17px"></div>
+    <div class="kid-choices" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+     <button class="kid-btn" data-bin="Mainan" style="border-color:#93c5fd">
+      <div style="font-size:38px">🧺</div>
+      <div>Kotak Mainan</div>
+     </button>
+     <button class="kid-btn" data-bin="Organik" style="border-color:#86efac">
+      <div style="font-size:38px">🌱</div>
+      <div>Sampah Organik</div>
+     </button>
+     <button class="kid-btn" data-bin="Daur Ulang" style="border-color:#fcd34d">
+      <div style="font-size:38px">♻️</div>
+      <div>Sampah Plastik/Kertas</div>
+     </button>
+    </div>
+   </div>
+  `;
+  speakKid(`Ke mana kita meletakkan ${cur.name}?`);
+
+  mount.querySelectorAll('[data-bin]').forEach(b => {
+   b.onclick = () => {
+    const fb = mount.querySelector('#sortFb');
+    if(b.dataset.bin === cur.bin){
+     b.classList.add('correct');
+     playKidTone('win');
+     fb.style.color = '#15803d';
+     fb.textContent = `✨ Rapi & Bersih! ${cur.name} masuk ke ${cur.bin}! (+1 Bintang ⭐)`;
+     speakKid('Pintar! Rapi dan bersih sekali!');
+     addStudentGameStars(1);
+     onStar();
+     mount.querySelectorAll('[data-bin]').forEach(x => x.disabled = true);
+     setTimeout(() => {
+      idx = (idx + 1) % items.length;
+      renderItem();
+     }, 1600);
+    } else {
+     b.classList.add('wrong');
+     playKidTone('wrong');
+     fb.style.color = '#be123c';
+     fb.textContent = '🙈 Ups, bukan di situ tempatnya. Ayo coba kotak sebelahnya!';
+     speakKid('Ups, coba tempat yang lain ya');
+    }
+   };
+  });
+ }
+ renderItem();
+}
+
+/* --- GAME 6: KARTU MEMORI PASANGAN HEWAN --- */
+function startMemoryGame(mount, onStar){
+ const animals = ['🐼','🦁','🐸','🐰','🐨','🦊'];
+ let deck = [];
+ let flipped = [];
+ let matchedCount = 0;
+ let lock = false;
+
+ function initDeck(){
+  deck = [...animals, ...animals]
+   .sort(() => Math.random() - 0.5)
+   .map((ico, i) => ({ id: i, ico, open: false, done: false }));
+  flipped = [];
+  matchedCount = 0;
+  lock = false;
+  drawBoard();
+  speakKid('Ayo buka kartu dan cari pasangan hewan yang sama!');
+ }
+
+ function drawBoard(winMsg = ''){
+  mount.innerHTML = `
+   <div class="game-arena-box">
+    <div style="font-weight:800;color:var(--primary);font-size:17px;margin-bottom:8px">
+     Temukan 6 Pasang Hewan Kembar! (${matchedCount}/6 Pasang)
+    </div>
+    <div class="mem-grid">
+     ${deck.map(c => `
+      <button type="button" class="mem-card ${c.open ? 'flipped' : ''} ${c.done ? 'matched' : ''}" data-cid="${c.id}">
+       ${(c.open || c.done) ? c.ico : '❓'}
+      </button>
+     `).join('')}
+    </div>
+    <div style="min-height:28px;font-weight:800;font-size:18px;color:#15803d;margin-top:10px">${winMsg}</div>
+    <button class="btn sun" id="btnResetMem" style="margin-top:8px">🔄 Acak Kartu Baru</button>
+   </div>
+  `;
+
+  mount.querySelector('#btnResetMem').onclick = initDeck;
+  mount.querySelectorAll('[data-cid]').forEach(b => {
+   b.onclick = () => {
+    if(lock) return;
+    const card = deck[parseInt(b.dataset.cid, 10)];
+    if(!card || card.open || card.done) return;
+    playKidTone('tap');
+    card.open = true;
+    flipped.push(card);
+    drawBoard();
+
+    if(flipped.length === 2){
+     lock = true;
+     const [a, c2] = flipped;
+     if(a.ico === c2.ico){
+      a.done = true; c2.done = true;
+      flipped = [];
+      matchedCount++;
+      lock = false;
+      playKidTone('win');
+      if(matchedCount === animals.length){
+       addStudentGameStars(3);
+       onStar();
+       speakKid('Hore! Semua pasangan hewan berhasil ditemukan! Kamu dapat tiga bintang!');
+       drawBoard('🎉 Horeee! Semua Pasangan Ditemukan! (+3 Bintang ⭐⭐⭐)');
+      } else {
+       drawBoard('✨ Cocok! Ayo cari pasangan berikutnya!');
+      }
+     } else {
+      setTimeout(() => {
+       a.open = false; c2.open = false;
+       flipped = [];
+       lock = false;
+       drawBoard();
+      }, 750);
+     }
+    }
+   };
+  });
+ }
+
+ initDeck();
 }
 
 /* ================= MATERIAL MODAL & VIEWER ================= */
@@ -1577,7 +2425,7 @@ function openMaterialModal(existing = null){
  };
 }
 
-/* ================= PENGATURAN LENGKAP (PROFIL, LOGO, BACKGROUND, BAHASA, FILE 10MB, CLOUD) ================= */
+/* ================= PENGATURAN LENGKAP (TERMASUK KONTAK BANTUAN ADMIN) ================= */
 function renderSettingsSection(m){
  const isAdmin = current.role === 'Admin';
  if(!isAdmin && !['profil','bahasa'].includes(settingsTab)) settingsTab = 'profil';
@@ -1585,7 +2433,7 @@ function renderSettingsSection(m){
  const tabs = [
   { id: 'profil', label: '👤 Edit Profil Saya' },
   ...(isAdmin ? [
-   { id: 'identitas', label: '🏫 Sekolah & Logo (10MB)' },
+   { id: 'identitas', label: '🏫 Sekolah, Logo & Kontak Admin' },
    { id: 'tampilan', label: '🎨 Background & Tema (10MB)' },
    { id: 'aset', label: '📦 Berkas Kustomisasi Web (Semua Format 10MB)' },
    { id: 'cloud', label: '☁️ Koneksi Mode Online Cloud' }
@@ -1595,7 +2443,6 @@ function renderSettingsSection(m){
 
  let tabBody = '';
 
- /* --- TAB 1: EDIT PROFIL PENGGUNA (SEMUA PERAN) --- */
  if(settingsTab === 'profil'){
   tabBody = `
    <section class="card">
@@ -1645,12 +2492,11 @@ function renderSettingsSection(m){
   `;
  }
 
- /* --- TAB 2: IDENTITAS SEKOLAH & UNGGAH LOGO (ADMIN) --- */
  else if(settingsTab === 'identitas' && isAdmin){
   tabBody = `
    <section class="card">
-    <h2>🏫 Identitas Sekolah & Logo Resmi</h2>
-    <p style="color:var(--muted);margin-top:-6px;margin-bottom:16px">Unggah logo lembaga (PNG transparan, SVG, JPG, WebP, atau format apa pun hingga <b>${MAX_CUSTOM_MB} MB</b>). Logo otomatis diperbarui di Login, Header, Sidebar, dan Piagam Sertifikat.</p>
+    <h2>🏫 Identitas Sekolah, Logo & Kontak Bantuan Login</h2>
+    <p style="color:var(--muted);margin-top:-6px;margin-bottom:16px">Atur logo sekolah (hingga <b>${MAX_CUSTOM_MB} MB</b>) serta <b>Nomor HP/WhatsApp Admin</b> yang ditampilkan pada kotak Bantuan Login halaman depan.</p>
     <form id="schoolIdentityForm">
      <div class="row" style="gap:18px;margin-bottom:18px;padding:18px;background:var(--primary-soft);border-radius:18px;border:1.5px dashed #6ee7b7">
       <div style="width:86px;height:86px;border-radius:22px;background:#fff;display:grid;place-items:center;font-size:40px;overflow:hidden;border:2px solid var(--primary);flex-shrink:0">
@@ -1671,18 +2517,25 @@ function renderSettingsSection(m){
       <div class="field"><label>Tahun Pelajaran Aktif</label><input name="year" required value="${esc(db.year)}"></div>
       <div class="field"><label>Nama Kepala Sekolah</label><input name="principal" required value="${esc(db.school.principal)}"></div>
       <div class="field"><label>Alamat Lengkap Lembaga</label><input name="address" required value="${esc(db.school.address)}"></div>
+      <div class="field">
+       <label>📞 Nomor HP / WhatsApp Admin (Tampil di Bantuan Login)</label>
+       <input name="adminPhone" required value="${esc(getAdminContactPhone())}" placeholder="Contoh: 0812-3456-7890">
+      </div>
+      <div class="field">
+       <label>👤 Nama Kontak Admin Bantuan Login</label>
+       <input name="adminContactName" required value="${esc(db.school.adminContactName || 'Admin TK Cipta Nusa Bakti')}">
+      </div>
      </div>
      <div class="field">
       <label>Slogan / Visi Singkat Sekolah</label>
       <textarea name="tagline" required style="min-height:68px">${esc(db.school.tagline)}</textarea>
      </div>
-     <button class="btn primary" id="btnSaveSchool" style="padding:12px 24px">💾 Simpan Identitas & Logo Sekolah</button>
+     <button class="btn primary" id="btnSaveSchool" style="padding:12px 24px">💾 Simpan Identitas, Logo & Kontak Admin</button>
     </form>
    </section>
   `;
  }
 
- /* --- TAB 3: KUSTOMISASI BACKGROUND & TEMA WARNA (ADMIN) --- */
  else if(settingsTab === 'tampilan' && isAdmin){
   const c = db.customization;
   tabBody = `
@@ -1732,7 +2585,6 @@ function renderSettingsSection(m){
   `;
  }
 
- /* --- TAB 4: UNGGAH BERKAS KUSTOMISASI SEMUA FORMAT S/D 10MB (ADMIN) --- */
  else if(settingsTab === 'aset' && isAdmin){
   const assets = db.customization.customAssets || [];
   const assetRows = assets.map(a => {
@@ -1763,7 +2615,7 @@ function renderSettingsSection(m){
   tabBody = `
    <section class="card">
     <h2>📦 Manajer Berkas Kustomisasi Web (Semua Format · Maks. ${MAX_CUSTOM_MB} MB)</h2>
-    <p style="color:var(--muted);margin-top:-6px;margin-bottom:16px">Unggah berkas pendukung aplikasi dalam <b>format apa pun</b> (Gambar, Audio Jingle/Mars Sekolah MP3, Panduan Ortu PDF/DOCX, Template Excel, Font, ZIP, SVG, Video pendek, dll.) hingga <b>${MAX_CUSTOM_MB} MB</b> per berkas.</p>
+    <p style="color:var(--muted);margin-top:-6px;margin-bottom:16px">Unggah berkas pendukung aplikasi dalam <b>format apa pun</b> (Gambar, Audio Jingle/Mars Sekolah MP3, Panduan Ortu PDF/DOCX, Template Excel, ZIP, SVG, Video pendek, dll.) hingga <b>${MAX_CUSTOM_MB} MB</b> per berkas.</p>
     <form id="customAssetForm" class="upload-zone" style="text-align:left;margin-bottom:20px">
      <div class="schoolgrid" style="margin-top:0">
       <div class="field">
@@ -1793,7 +2645,6 @@ function renderSettingsSection(m){
   `;
  }
 
- /* --- TAB 5: BAHASA / LANGUAGE (SEMUA PERAN) --- */
  else if(settingsTab === 'bahasa'){
   const curLang = db.customization.lang || 'id';
   tabBody = `
@@ -1816,7 +2667,6 @@ function renderSettingsSection(m){
   `;
  }
 
- /* --- TAB 6: CLOUD ONLINE MODE (ADMIN) --- */
  else if(settingsTab === 'cloud' && isAdmin){
   const connected = isCloudEndpointConfigured();
   tabBody = `
@@ -1828,7 +2678,7 @@ function renderSettingsSection(m){
      </span>
     </div>
     <p style="color:var(--muted);margin-top:0;margin-bottom:16px">
-     Agar perubahan dari <b>https://adlucipta.github.io/TKCIPTANUSABAKTI/</b> tersimpan permanen di server online dan dapat dilihat oleh seluruh Guru serta Orang Tua dari HP berbeda secara real-time, tempelkan URL Deployment <b>Google Apps Script Web App</b> Anda di bawah ini.
+     Tempelkan URL Deployment <b>Google Apps Script Web App</b> Anda di bawah ini agar seluruh perubahan identitas, nomor bantuan admin, bintang game anak, serta unggahan berkas tersinkron secara online.
     </p>
 
     ${db.lastSyncAt ? `<div class="notice ok">✅ Terakhir tersinkronisasi online pada: <b>${esc(db.lastSyncAt)}</b></div>` : ''}
@@ -1836,7 +2686,6 @@ function renderSettingsSection(m){
     <div class="field">
      <label>🔗 Endpoint Backend Google Apps Script Web App (<code>.../exec</code>)</label>
      <input id="inputGasUrl" type="url" value="${esc(db.gasUrl || '')}" placeholder="https://script.google.com/macros/s/AKfycb.../exec">
-     <small style="color:var(--muted)">Semua unggahan berkas kustomisasi (10MB), materi, obrolan, dan profil akan otomatis dikirim ke Google Sheet & Google Drive ini.</small>
     </div>
 
     <div class="field">
@@ -1860,12 +2709,10 @@ function renderSettingsSection(m){
   ${tabBody}
  `;
 
- // Tab switcher
  m.querySelectorAll('[data-settab]').forEach(b => {
   b.onclick = () => { settingsTab = b.dataset.settab; render(); };
  });
 
- // Handler Tab 1: Edit Profil
  const profForm = document.querySelector('#profileEditForm');
  if(profForm){
   const rmAv = document.querySelector('#btnRemoveAvatar');
@@ -1885,7 +2732,7 @@ function renderSettingsSection(m){
    try {
     const fd = new FormData(profForm);
     const newUn = fd.get('username').trim();
-    if(db.users.some(u => u.id !== current.id && u.username === newUn)){
+    if(db.users.some(u => u.id !== current.id && u.username.toLowerCase() === newUn.toLowerCase())){
      throw new Error('Username tersebut sudah dipakai akun lain.');
     }
     const avInput = document.querySelector('#avatarFileInput');
@@ -1899,9 +2746,13 @@ function renderSettingsSection(m){
     current.phone = fd.get('phone').trim();
     current.parentName = fd.get('parentName').trim();
     current.bio = fd.get('bio').trim();
+    if(current.role === 'Admin' && current.phone){
+     db.school.adminPhone = current.phone;
+    }
 
     save();
     await syncPushUserUpdate(current);
+    await syncPushConfigToCloud();
     shell();
     toast('✅ Profil Anda berhasil diperbarui secara online!');
    } catch(err){
@@ -1911,7 +2762,6 @@ function renderSettingsSection(m){
   };
  }
 
- // Handler Tab 2: Identitas & Logo Sekolah (10MB)
  const schForm = document.querySelector('#schoolIdentityForm');
  if(schForm){
   const rstLogo = document.querySelector('#btnResetLogo');
@@ -1940,21 +2790,22 @@ function renderSettingsSection(m){
     db.school.name = fd.get('name').trim();
     db.school.principal = fd.get('principal').trim();
     db.school.address = fd.get('address').trim();
+    db.school.adminPhone = fd.get('adminPhone').trim();
+    db.school.adminContactName = fd.get('adminContactName').trim();
     db.school.tagline = fd.get('tagline').trim();
     db.year = fd.get('year').trim();
 
     save();
     await syncPushConfigToCloud();
     shell();
-    toast('✅ Identitas & Logo sekolah berhasil diperbarui!');
+    toast('✅ Identitas, Logo & Nomor Bantuan Admin diperbarui!');
    } catch(err){
     alert(err.message);
-    btn.disabled = false; btn.textContent = '💾 Simpan Identitas & Logo Sekolah';
+    btn.disabled = false; btn.textContent = '💾 Simpan Identitas, Logo & Kontak Admin';
    }
   };
  }
 
- // Handler Tab 3: Tema & Background (10MB)
  m.querySelectorAll('[data-themeid]').forEach(b => {
   b.onclick = () => {
    db.customization.themeId = b.dataset.themeid;
@@ -2017,7 +2868,6 @@ function renderSettingsSection(m){
   };
  }
 
- // Handler Tab 4: Manajer Berkas Kustomisasi Semua Format s/d 10MB
  const assetForm = document.querySelector('#customAssetForm');
  if(assetForm){
   assetForm.onsubmit = async e => {
@@ -2084,7 +2934,6 @@ function renderSettingsSection(m){
   };
  });
 
- // Handler Tab 5: Bahasa
  m.querySelectorAll('[data-setlang]').forEach(b => {
   b.onclick = () => {
    db.customization.lang = b.dataset.setlang;
@@ -2095,7 +2944,6 @@ function renderSettingsSection(m){
   };
  });
 
- // Handler Tab 6: Cloud Online Config
  const saveCloudBtn = document.querySelector('#btnSaveCloudConfig');
  if(saveCloudBtn){
   saveCloudBtn.onclick = async () => {
@@ -2120,6 +2968,11 @@ function render(){
  const m = document.querySelector('#mainContent');
  if(!m) return;
 
+ if(section === 'Game Edukasi'){
+  renderGamesSection(m);
+  return;
+ }
+
  if(section === 'Pengaturan'){
   renderSettingsSection(m);
   return;
@@ -2128,57 +2981,31 @@ function render(){
  if(section === 'Beranda'){
   const userSubmissions = db.submissions.filter(s => s.studentId === current.id);
   const gradedCount = db.submissions.filter(s => s.grade !== null).length;
-  const chatCount = current.role === 'Siswa'
-   ? db.interactions.filter(c => c.studentId === current.id).length
-   : db.interactions.length;
+  const myGameStars = getStudentGameStars(current.id);
 
   m.innerHTML = `
    <section class="welcome">
     <span class="pill">🌻 PORTAL ONLINE ${esc(db.school.name)}</span>
     <h1>${esc(t('heroTitle'))}</h1>
-    <p>Hai <b>${esc(current.name)}</b>! Semua aktivitas belajar, karya anak, dan kustomisasi kini berjalan dalam <b>Mode Online</b>. ✨</p>
+    <p>Hai <b>${esc(current.name)}</b>! Ayo belajar, bermain di Taman Game Edukasi, dan kumpulkan bintang prestasimu! ✨</p>
    </section>
 
    <div class="stats">
-    <article class="stat"><div class="staticon" style="background:#ecfdf5">📚</div><div><strong>${db.lessons.length}</strong><span>Pelajaran PAUD</span></div></article>
-    <article class="stat"><div class="staticon" style="background:#fff7ed">🎨</div><div><strong>${db.materials.length}</strong><span>Bahan Ajar Cloud</span></div></article>
-    <article class="stat"><div class="staticon" style="background:#fefce8">⭐</div><div><strong>${current.role === 'Siswa' ? userSubmissions.filter(s=>s.grade!==null).length : gradedCount}</strong><span>Tugas Dinilai</span></div></article>
-    <article class="stat"><div class="staticon" style="background:#eff6ff">💬</div><div><strong>${chatCount}</strong><span>Pesan Guru & Ortu</span></div></article>
+    <article class="stat"><div class="staticon" style="background:#fefce8">🎮</div><div><strong>6 Game</strong><span>Game Interaktif TK</span></div></article>
+    <article class="stat"><div class="staticon" style="background:#fff7ed">🌟</div><div><strong>${myGameStars} Bintang</strong><span>Bintang Game Saya</span></div></article>
+    <article class="stat"><div class="staticon" style="background:#ecfdf5">🎨</div><div><strong>${db.materials.length}</strong><span>Bahan Ajar Cloud</span></div></article>
+    <article class="stat"><div class="staticon" style="background:#eff6ff">⭐</div><div><strong>${current.role === 'Siswa' ? userSubmissions.filter(s=>s.grade!==null).length : gradedCount}</strong><span>Tugas Dinilai</span></div></article>
    </div>
 
-   <div class="section-title">Akses Cepat Modul PAUD 🌟</div>
+   <div class="section-title">Akses Cepat Modul & Permainan 🌟</div>
    <div class="features">
-    <button class="feature" data-goto="Pengaturan">
+    <button class="feature" data-goto="Game Edukasi" style="border:2px solid #fbbf24;background:linear-gradient(145deg,#fffbeb,#ffffff)">
      <div>
-      <span class="ico">⚙️</span>
-      <h3>Pengaturan & Kustomisasi</h3>
-      <p>Edit profil & foto, unggah logo sekolah, ubah background, bahasa, dan berkas semua format s/d 10MB.</p>
+      <span class="ico">🎮</span>
+      <h3>Game Edukasi Anak TK</h3>
+      <p>6 permainan interaktif: Berhitung, Menebalkan Huruf, 5 Panca Indra, 4 Kata Ajaib, Beres-Beres & Memori!</p>
      </div>
-     <span class="feature-badge">Fitur Baru · Maks 10MB</span>
-    </button>
-    <button class="feature" data-goto="Interaksi Ortu">
-     <div>
-      <span class="ico">💬</span>
-      <h3>Interaksi Guru & Orang Tua</h3>
-      <p>Ruang obrolan dua arah, balasan cepat, berbagi tautan & unggah berkas ke Cloud Drive.</p>
-     </div>
-     <span class="feature-badge" style="background:#eff6ff;color:#1d4ed8">Real-Time Online</span>
-    </button>
-    <button class="feature" data-goto="Rapor PAUD">
-     <div>
-      <span class="ico">📋</span>
-      <h3>Rapor Perkembangan Anak</h3>
-      <p>Rekap capaian 8 bidang PAUD per semester lengkap dengan narasi guru & cetak rapor.</p>
-     </div>
-     <span class="feature-badge">Rekap Semester</span>
-    </button>
-    <button class="feature" data-goto="Sertifikat">
-     <div>
-      <span class="ico">🏅</span>
-      <h3>Sertifikat & Piagam</h3>
-      <p>Cetak piagam penghargaan otomatis lengkap dengan logo sekolah kustom.</p>
-     </div>
-     <span class="feature-badge" style="background:#fef3c7;color:#b45309">${db.certificates.length} Piagam</span>
+     <span class="feature-badge" style="background:#fef3c7;color:#b45309">⭐ Kumpulkan Bintang!</span>
     </button>
     <button class="feature" data-goto="Bahan ajar">
      <div>
@@ -2196,10 +3023,38 @@ function render(){
      </div>
      <span class="feature-badge">${db.tasks.length} Kegiatan Aktif</span>
     </button>
+    <button class="feature" data-goto="Rapor PAUD">
+     <div>
+      <span class="ico">📋</span>
+      <h3>Rapor Perkembangan Anak</h3>
+      <p>Rekap capaian 8 bidang PAUD per semester lengkap dengan narasi guru & cetak rapor.</p>
+     </div>
+     <span class="feature-badge">Rekap Semester</span>
+    </button>
+    <button class="feature" data-goto="Interaksi Ortu">
+     <div>
+      <span class="ico">💬</span>
+      <h3>Interaksi Guru & Orang Tua</h3>
+      <p>Ruang obrolan dua arah, balasan cepat, berbagi tautan & unggah berkas ke Cloud Drive.</p>
+     </div>
+     <span class="feature-badge" style="background:#eff6ff;color:#1d4ed8">Real-Time Online</span>
+    </button>
+    <button class="feature" data-goto="Pengaturan">
+     <div>
+      <span class="ico">⚙️</span>
+      <h3>Pengaturan & Kustomisasi</h3>
+      <p>Edit profil, unggah logo sekolah, nomor kontak admin, background, bahasa & berkas s/d 10MB.</p>
+     </div>
+     <span class="feature-badge">Kustomisasi Web</span>
+    </button>
    </div>
   `;
   m.querySelectorAll('[data-goto]').forEach(b => {
-   b.onclick = () => { section = b.dataset.goto; shell(); };
+   b.onclick = () => {
+    section = b.dataset.goto;
+    if(section === 'Game Edukasi') activeGameId = null;
+    shell();
+   };
   });
   return;
  }
@@ -2409,7 +3264,7 @@ function render(){
      <form>
       <div class="field"><label>Pilih Siswa</label><select name="studentId" required>${db.users.filter(u=>u.role==='Siswa').map(u=>`<option value="${u.id}">${esc(u.name)}</option>`).join('')}</select></div>
       <div class="field"><label>Judul Penghargaan</label><input name="title" required></div>
-      <div class="field"><label>Kategori</label><select name="category"><option>Prestasi Mingguan</option><option>Apresiasi Karakter</option><option>Juara Lomba Sekolah</option><option>Kelulusan / Akhir Semester</option></select></div>
+      <div class="field"><label>Kategori</label><select name="category"><option>Prestasi Mingguan</option><option>Juara Game Edukasi</option><option>Apresiasi Karakter</option><option>Kelulusan / Akhir Semester</option></select></div>
       <div class="field"><label>Keterangan Apresiasi</label><textarea name="description" required></textarea></div>
       <button class="btn primary" style="width:100%">Terbitkan Piagam 🏅</button>
      </form>
@@ -2506,7 +3361,7 @@ function render(){
   m.innerHTML = pagehead('Pelajaran Anak TK 📚', '8 Bidang Pengembangan Holistik PAUD Merdeka', addLessonBtn) + `
    <div class="features" style="grid-template-columns:repeat(auto-fill,minmax(290px,1fr))">
     ${db.lessons.map(l => {
-     const taskCount = db.tasks.filter(t => t.subject === l.title).length;
+     const taskCount = db.tasks.filter(tItem => tItem.subject === l.title).length;
      const matCount = db.materials.filter(mat => mat.subject === l.title).length;
      return `<article class="feature" style="border-top:5px solid ${l.color || '#10b981'}"><div><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="ico" style="margin:0">${l.emoji || '📖'}</span><span class="badge">${esc(l.code || 'TK')}</span></div><h3>${esc(l.title)}</h3><p>${esc(l.desc)}</p></div><div style="margin-top:14px;border-top:1px dashed var(--line);padding-top:10px" class="row"><span class="badge">🧩 ${taskCount} Tugas</span><span class="badge">🎨 ${matCount} Materi</span>${current.role === 'Admin' ? `<button class="btn small danger" style="margin-left:auto" data-delles="${l.id}">Hapus</button>` : ''}</div></article>`;
     }).join('')}
@@ -2575,10 +3430,11 @@ function render(){
   if(current.role === 'Siswa'){
    const mySubs = db.submissions.filter(s => s.studentId === current.id);
    const gradedList = mySubs.filter(s => s.grade !== null);
-   const totalStars = gradedList.reduce((acc, c) => acc + (c.stars || 0), 0);
-   m.innerHTML = pagehead('Bintang & Nilai Prestasiku ⭐', 'Lihat hasil evaluasi dan apresiasi dari Ibu Guru!') + `
+   const taskStars = gradedList.reduce((acc, c) => acc + (c.stars || 0), 0);
+   const gameStars = getStudentGameStars(current.id);
+   m.innerHTML = pagehead('Bintang & Nilai Prestasiku ⭐', 'Lihat hasil evaluasi tugas dan bintang dari Game Edukasi!') + `
     <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-     <article class="stat"><div class="staticon" style="background:#facc15">🌟</div><div><strong>${totalStars} Bintang</strong><span>Total Bintang</span></div></article>
+     <article class="stat"><div class="staticon" style="background:#facc15">🌟</div><div><strong>${taskStars + gameStars} Bintang</strong><span>Tugas (${taskStars}) + Game (${gameStars})</span></div></article>
      <article class="stat"><div class="staticon" style="background:#6ee7b7">🏆</div><div><strong>${gradedList.length} Tugas</strong><span>Sudah Dinilai</span></div></article>
      <article class="stat"><div class="staticon" style="background:#fdba74">⏳</div><div><strong>${mySubs.length - gradedList.length} Tugas</strong><span>Menunggu</span></div></article>
     </div>
@@ -2611,9 +3467,9 @@ function render(){
  }
 
  if(section === 'Profil sekolah'){
-  const editBtn = current.role === 'Admin' ? `<button class="btn primary" id="btnGotoEditSchool">✏️ Edit Profil & Logo Sekolah</button>` : '';
+  const editBtn = current.role === 'Admin' ? `<button class="btn primary" id="btnGotoEditSchool">✏️ Edit Profil & Kontak Admin</button>` : '';
   const publicAssets = db.customization.customAssets || [];
-  m.innerHTML = pagehead('Profil Satuan PAUD 🏫', 'Informasi lembaga dan dokumen publik sekolah.', editBtn) + `
+  m.innerHTML = pagehead('Profil Satuan PAUD 🏫', 'Informasi lembaga, kontak layanan admin, dan dokumen sekolah.', editBtn) + `
    <section class="card">
     <div class="row" style="gap:16px;margin-bottom:12px">
      ${db.school.logoUrl ? `<img src="${esc(db.school.logoUrl)}" style="width:72px;height:72px;border-radius:18px;object-fit:contain;border:1px solid var(--line);padding:4px">` : `<div style="font-size:46px">🌻</div>`}
@@ -2626,7 +3482,7 @@ function render(){
      <div class="schoolitem"><b>📍 Alamat Sekolah</b>${esc(db.school.address)}</div>
      <div class="schoolitem"><b>👩‍💼 Kepala Sekolah</b>${esc(db.school.principal)}</div>
      <div class="schoolitem"><b>🗓️ Tahun Pelajaran Aktif</b>${esc(db.year)}</div>
-     <div class="schoolitem"><b>☁️ Mode Sistem</b>Online Cloud & Multi-Device Sync</div>
+     <div class="schoolitem"><b>📞 Layanan Bantuan Admin</b>${esc(getAdminContactPhone())} (${esc(db.school.adminContactName || 'Admin')})</div>
     </div>
    </section>
    ${publicAssets.length ? `
@@ -2680,12 +3536,12 @@ function render(){
  }
 
  if(section === 'Pengguna'){
-  const rows = db.users.map(u => `<tr><td><div class="row">${u.avatarUrl ? `<img src="${esc(u.avatarUrl)}" style="width:32px;height:32px;border-radius:8px;object-fit:cover">` : ''}<b>${esc(u.name)}</b></div></td><td><code>${esc(u.username)}</code></td><td><span class="badge ${u.role==='Admin'?'bsb':u.role==='Guru'?'bsh':'mb'}">${esc(u.role)}</span></td><td>${esc(u.parentName || '—')}</td><td>${u.id !== 'u-admin' ? `<button class="btn small danger" data-deluser="${u.id}">Hapus</button>` : '<small style="color:var(--muted)">Admin Utama</small>'}</td></tr>`);
-  m.innerHTML = pagehead('Keluarga Sekolah & Pengguna 👨‍👩‍👧‍👦', 'Kelola akun Pendidik, Siswa/Ortu, dan Administrator.', `<button class="btn primary" id="btnAddUser">＋ Tambah Akun</button>`) + `<section class="card">${table(['Nama Lengkap', 'Username', 'Peran', 'Wali / Jabatan', 'Aksi'], rows)}</section>`;
+  const rows = db.users.map(u => `<tr><td><div class="row">${u.avatarUrl ? `<img src="${esc(u.avatarUrl)}" style="width:32px;height:32px;border-radius:8px;object-fit:cover">` : ''}<b>${esc(u.name)}</b></div></td><td><code>${esc(u.username)}</code></td><td><span class="badge ${u.role==='Admin'?'bsb':u.role==='Guru'?'bsh':'mb'}">${esc(u.role)}</span></td><td>${esc(u.phone || '—')}</td><td>${u.id !== 'u-admin' ? `<button class="btn small danger" data-deluser="${u.id}">Hapus</button>` : '<small style="color:var(--muted)">Admin Utama</small>'}</td></tr>`);
+  m.innerHTML = pagehead('Keluarga Sekolah & Pengguna 👨‍👩‍👧‍👦', 'Kelola akun Pendidik, Siswa/Ortu, dan Administrator.', `<button class="btn primary" id="btnAddUser">＋ Tambah Akun</button>`) + `<section class="card">${table(['Nama Lengkap', 'Username', 'Peran', 'No. HP / WA', 'Aksi'], rows)}</section>`;
   document.querySelector('#btnAddUser').onclick = () => {
    dialog('Tambah Pengguna Baru', `<form><div class="field"><label>Nama Lengkap</label><input name="name" required></div><div class="field"><label>Nama Orang Tua / Wali</label><input name="parentName"></div><div class="field"><label>No. WhatsApp</label><input name="phone"></div><div class="field"><label>Username</label><input name="username" required></div><div class="field"><label>Kata Sandi</label><input name="password" required value="123456"></div><div class="field"><label>Peran</label><select name="role"><option>Siswa</option><option>Guru</option><option>Admin</option></select></div><button class="btn primary" style="width:100%">Simpan Akun 👨‍👩‍👧‍👦</button></form>`, async f => {
     const un = f.get('username').trim();
-    if(db.users.some(x=>x.username===un)){ alert('Username sudah digunakan!'); return; }
+    if(db.users.some(x=>x.username.toLowerCase()===un.toLowerCase())){ alert('Username sudah digunakan!'); return; }
     const newUser = { id: 'u-' + Date.now(), name: f.get('name'), username: un, password: f.get('password'), role: f.get('role'), parentName: f.get('parentName') || '-', phone: f.get('phone') || '-', avatarUrl: '' };
     db.users.push(newUser); save(); await syncPushSheet('users', newUser); shell();
    });
@@ -2701,11 +3557,11 @@ function render(){
   db = Object.assign(structuredClone(seed), cached);
   db.school = Object.assign(structuredClone(seed.school), cached.school || {});
   db.customization = Object.assign(structuredClone(seed.customization), cached.customization || {});
+  if(!db.gameStars) db.gameStars = {};
  }
  applyVisualCustomization();
  login();
 
- // Tarik data terbaru dari server online secara otomatis di latar belakang
  if(isCloudEndpointConfigured()){
   syncPullAllFromSheet(true);
  }
